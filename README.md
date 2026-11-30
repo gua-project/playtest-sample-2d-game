@@ -63,3 +63,17 @@ dotnet test tests/Guild.Regression/Guild.Regression.csproj --filter TestCategory
 
 [検証記録の索引](docs/evidence/README.md) から、対象SHA・日時・ログと意図的な履歴文書を参照できます。最新の実行結果はPR/CIとTRXで確認してください。モデル/source/smokeの成功は GUI の視覚・入力検証やPlaytest E2Eの完了を意味しません。通常入力・実画面JA/EN/resizeは未検証です。複数接続timeoutの根本原因も未確定で、詳細と現在の実行方式はテスト責務文書に記載しています。音、他ハードウェア、オンライン同期、QA全般の網羅は対象外です。
 
+
+## Gua Playtest で「薬草依頼の報酬」を実行する
+
+> Gua Playtest の記録・再生機能はまだ実装途中です。以下の固定シナリオは実行できますが、ゲーム本編を通して記録したプレイを次のビルドで再生し、回帰テストできるところまでは設定できていません。
+
+日本語・1日目・60Gで開始する。薬草を3個購入し、ミナと話して受注・納品・報酬受領まで進む。依頼が `3/3 | done`、残高68G、鞄が空なら合格だ。
+
+Windows の Gua Playtest Runner にプロファイル `guild-herb` を登録する。Runner がジョブで指定されたプロファイルを選び、ゲームを起動する。
+
+1. [Scenario](playtest/scenario.json) を Runner 管理下の設定ディレクトリに配置する。配布物の `gua-build-manifest.json` と照合し、`guild.exe` と同梱の Gua DLL の SHA256 を確認する。
+2. 専用の作業ディレクトリと、その中に `appdata`、`save`、`runs` を用意する。[Environment テンプレート](playtest/environment.template.json) を作業ディレクトリに `environment.json` として保存し、`buildId` を `sha256-<EXEの小文字SHA256>` に設定する。
+3. [Runner プロファイルのひな形](playtest/profiles.template.json) の `<CONFIG>`、`<GAME>`、`<RUN>` をそれぞれ設定・配布物・作業ディレクトリの絶対パスに、`<SHA256>` を同じEXEの小文字SHA256に置換する。このプロファイルを Runner 側の `profiles.json` に追加し、`headless --connect` の `--profiles` で指定する。反映には Runner の再起動が必要だ。
+
+Runner はジョブを受け取ると登録済みの引数をそのまま使う。別の実行に保存データを持ち越したくない場合は、新しい作業ディレクトリを割り当てる。RunResult と Trace はその中の `runs/` に保存される。[Gua Playtest の Runner 設定](https://github.com/gua-project/gua-playtest/blob/main/docs/cli.md)

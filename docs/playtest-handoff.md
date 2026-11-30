@@ -1,5 +1,7 @@
 # Playtest引継ぎ
 
+「薬草依頼の報酬」の実行手順は [README](../README.md) を参照する。以下は追加の検証項目と作成時点の引継ぎ記録だ。
+
 [テスト責務と実行方法](testing.md)・[テスト契約](test-matrix.md)と合わせて使う。source回帰と限定配布smokeの成功は配布EXEのPlaytest E2Eの完了を意味しない。
 
 ## 接続・環境・対象build

@@ -7,7 +7,7 @@
   "environment": {
     "os": "Windows x64",
     "godot": "4.7.stable.official.5b4e0cb0f",
-    "gua": "1.2.0",
+    "gua": "1.5.4",
     "port": 8793,
     "guiApproval": "unverified"
   },
@@ -82,8 +82,8 @@
     "flavor": "development",
     "remoteEnabled": true,
     "remotePermissionCeiling": "debug",
-    "sourceCommit": "2e12fb3cfdf822418f349515027d6f620c5ee63b",
-    "buildId": "2e12fb3cfdf822418f349515027d6f620c5ee63b",
+    "sourceCommit": "cb3e80c16a29e346d989b60518e0b53fe2c8b302",
+    "buildId": "cb3e80c16a29e346d989b60518e0b53fe2c8b302",
     "manifest": "output/gua-build-manifest.json",
     "lock": "scripts/gua-dependency.json"
   }

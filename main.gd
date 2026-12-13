@@ -69,7 +69,7 @@ func go(target: String) -> void:
 func result(text: String) -> void: message=text; render()
 func reset_game() -> void:
 	var flags=game.bugs.duplicate(); game=Model.new(); game.bugs=flags
-	selected="herb"; quantity=1; reversed=false; selected_before_sort=""; go("desk")
+	selected="herb"; quantity=1; reversed=false; selected_before_sort=""; go("shop")
 
 func render() -> void:
 	for child in get_children(): remove_child(child); child.queue_free()

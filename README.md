@@ -1,6 +1,6 @@
 # 小さな冒険者ギルド
 
-[仕様 issue #1](https://github.com/gua-project/playtest-sample-2d-game/issues/1) の非リアルタイム 2D サンプル。Windows x64、Godot **4.7.stable.official.5b4e0cb0f**、正式 **Gua 1.2.0** を使用する。素材は文字・標準 UI による仮素材。音声は未実装。
+[仕様 issue #1](https://github.com/gua-project/playtest-sample-2d-game/issues/1) の非リアルタイム 2D サンプル。Windows x64、Godot **4.7.stable.official.5b4e0cb0f**、正式 **Gua 1.5.4** を使用する。素材は文字・標準 UI による仮素材。音声は未実装。
 
 ## 起動・ビルド・配布
 
@@ -12,7 +12,7 @@ Godot 4.7 stable と同版 Windows export templates を用意する。PowerShell
 ./output/guild.exe
 ```
 
-`bootstrap.ps1` は正式 release `gua-v1.2.0` の addon ZIP の SHA256 `effcad4cfc6083528bee4e469e171047cd9d2d49547a09d16be04845fcda7873` を照合して checkout 内だけに展開する。Git に DLL やビルド成果物は含めない。配布時は `output/guild.exe` と export が配置した DLL を同じ構成で ZIP にまとめる。EXE は PCK 内蔵で、署名はない。CI artifact `guild-windows` にEXE/DLLと検証ログを保存する。
+`bootstrap.ps1` は正式 release `gua-v1.5.4` の addon ZIP の SHA256 `bb5091fe455e6c8c877dba5876451699881b0d310ae518acbd468c6dcea5ed56` を照合して checkout 内だけに展開する。Git に DLL やビルド成果物は含めない。配布時は `output/guild.exe` と export が配置した DLL を同じ構成で ZIP にまとめる。EXE は PCK 内蔵で、署名はない。CI artifact `guild-windows` にEXE/DLLと検証ログを保存する。
 
 公開テストSDKは `development` 用途・remote ON・権限上限Debugの明示構成です。通常出荷用Shipping/OFFやPlayer固定のAI-player版とは異なります。DLLの同梱やRelease最適化だけでremote有効とは判断しません。`scripts/gua-dependency.json` のasset/DLL hashとsource/build IDを、`verify-gua.ps1` が実DLLのオフラインbuild-infoと照合します。ビルドは `output/gua-build-manifest.json` に用途・identity・EXE/DLL hashを保存します。
 
@@ -47,7 +47,7 @@ $env:GUA_BRIDGE_PORT='8793'
 
 ## テストと判定範囲
 
-[テストの責務・実行方法](docs/testing.md) と [テスト契約](docs/test-matrix.md) を参照してください。固定UI回帰は正式NuGet `Gua.Testing.Godot` / `Gua.Testing` **1.2.0** を使い、GDScriptの **source scene** を起動します。CIは公式 `gua-project/gua-tester/godot@v3.1` を使い、addonのtagも `gua-v1.2.0` に固定しています。
+[テストの責務・実行方法](docs/testing.md) と [テスト契約](docs/test-matrix.md) を参照してください。固定UI回帰は正式NuGet `Gua.Testing.Godot` / `Gua.Testing` **1.5.4** を使い、GDScriptの **source scene** を起動します。CIは公式 `gua-project/gua-tester/godot@v3.1` を使い、addonのtagも `gua-v1.5.4` に固定しています。
 
 ```powershell
 $env:GODOT_EXECUTABLE='C:/path/to/Godot_v4.7-stable_win64.exe'

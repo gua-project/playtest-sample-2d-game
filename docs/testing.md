@@ -7,7 +7,7 @@
 | 経路 | 対象と入口 | 判定範囲 |
 |---|---|---|
 | モデル回帰 | [model_test.gd](../tests/model_test.gd) | 取引・納品・期限・保存の純粋な状態遷移。モデル用fixtureの直接設定を使う。実UI/EXEの証明にはしない |
-| 固定UI回帰 | [GuildTests.cs](../tests/Guild.Regression/GuildTests.cs) の `SourceRegression` | 正式 `Gua.Testing.Godot` / `Gua.Testing` 1.2.0で **source scene** をheadless起動し、通常ボタン操作を検証 |
+| 固定UI回帰 | [GuildTests.cs](../tests/Guild.Regression/GuildTests.cs) の `SourceRegression` | 正式 `Gua.Testing.Godot` / `Gua.Testing` 1.5.4で **source scene** をheadless起動し、通常ボタン操作を検証 |
 | 限定配布smoke | [smoke-exe.ps1](../scripts/smoke-exe.ps1) とexplicitの `DistributionSmoke` | 配布EXEのversion/title・開始ボタンから受付への到達と起動プロセスへの帰属のみ。通しプレイ、保存、探索は扱わない |
 | Playtest E2E | [引継ぎ条件](playtest-handoff.md) | 配布EXEのlaunch/attach、Scenario、探索、予算、cleanup、Trace/Recording/Replayの統合。サンプル内に汎用runnerを置かない |
 
@@ -35,7 +35,7 @@ port8793を他プロセスと共有せず、同一PCではこれらのテスト�
 
 ## CIと証拠
 
-[Windows workflow](../.github/workflows/windows.yml) の `source-regression` は公式 `gua-project/gua-tester/godot@v3.1`、Godot4.7、addon tag `gua-v1.2.0` を使う。NuGetも1.2.0に固定する。`distribution-smoke` は別jobでビルドと限定smokeを行う。
+[Windows workflow](../.github/workflows/windows.yml) の `source-regression` は公式 `gua-project/gua-tester/godot@v3.1`、Godot4.7、addon tag `gua-v1.5.4` を使う。NuGetも1.5.4に固定する。`distribution-smoke` は別jobでビルドと限定smokeを行う。
 
 判定はTRXの実行件数とassert、各stageの終了コード、エラーログ、配布物の存在を使う。sourceは12件、限定smokeは1件の実行・合格を要求する。これはsuiteの構成に対する条件であり、特定日時の成功報告ではない。
 
